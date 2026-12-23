@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131b">
+<title>Ratio — La règle de trois, simplement.</title>
+<meta name="description" content="Calculateur de règle de trois interactif, gratuit et sans installation.">
+<style>
+:root{color-scheme:dark;--bg:#11131b;--panel:#191c27;--line:#303443;--text:#f7f7fa;--muted:#a2a8b8;--accent:#c5ff76;--violet:#a9a0ff;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 76% 0%,#29243c 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{color:inherit}a{color:inherit}.shell{max-width:1100px;margin:auto;padding:0 36px}.nav{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff13}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:-.06em}.brandmark{height:34px;width:34px;border-radius:10px;background:var(--accent);color:#182013;display:grid;place-items:center;font-size:25px;font-weight:500;line-height:1}.nav-label{font-size:14px;color:var(--muted)}header{padding:61px 0 36px}.eyebrow{display:flex;gap:9px;align-items:center;color:var(--accent);text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:.13em}.eyebrow::before{content:"";width:20px;height:2px;background:var(--accent)}h1{font-size:clamp(39px,6.1vw,76px);line-height:1.04;letter-spacing:-.065em;margin:13px 0 16px;font-weight:750}h1 span{color:var(--violet)}header p{margin:0;color:var(--muted);max-width:610px;font-size:18px}.workspace{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:27px}.card h2{font-size:21px;letter-spacing:-.04em;margin:0;font-weight:700}.tag{color:var(--muted);font-size:13px;white-space:nowrap}.input-grid{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:12px;align-items:end}.field{min-width:0}label{display:block;color:var(--muted);font-size:13px;margin:0 0 8px;font-weight:650}.input-wrap{position:relative}input{width:100%;height:72px;background:#11141d;border:1px solid #383d4c;color:var(--text);border-radius:13px;font-size:26px;font-weight:600;letter-spacing:-.04em;padding:12px 40px 12px 16px;min-width:0;outline:none;transition:border-color .2s,box-shadow .2s}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #c5ff7612;outline:none}.unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:20px;pointer-events:none}.equals{align-self:end;height:72px;display:grid;place-items:center;color:#777e90;font-size:23px}.unknown{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#252e25;border:1px solid #465d3b;border-radius:13px;color:var(--accent);font-size:28px;font-weight:650}.row-title{color:#8e95a8;font-size:13px;margin:23px 0 10px}.wheel-hint{margin:12px 0 0;color:var(--muted);font-size:13px}.error{color:#ffb1b8;min-height:20px;margin:10px 0 0;font-size:13px}.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}button{border:1px solid var(--line);background:#222633;border-radius:11px;padding:12px 15px;font-size:14px;font-weight:650;transition:background .18s,transform .15s}button:hover{background:#33394a}button:active{transform:translateY(1px)}.primary{background:var(--accent);color:#192417;border:0;flex:1}.primary:hover{background:#d9ffa4}.result-card{background:linear-gradient(145deg,#27293d 0%,#1c202c 75%);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.result-card::before{content:"";position:absolute;right:-110px;top:-150px;width:300px;height:300px;background:#9681ff18;border-radius:50%;filter:blur(20px);pointer-events:none}.result-label{display:flex;align-items:center;gap:10px;color:#c5c6d9;font-size:14px;font-weight:600}.result-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #c5ff7670}.result-number{font-variant-numeric:tabular-nums;font-weight:750;font-size:clamp(47px,7vw,87px);letter-spacing:-.075em;line-height:1.12;margin:19px 0 5px;color:var(--accent);overflow-wrap:anywhere}.result-number small{font-size:.42em;color:#b1bf9f;font-weight:500;letter-spacing:0;margin-left:10px}.ratio-text{color:#b4b8cb;font-size:15px;margin:0 0 28px}.meter-label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:10px}.meter{height:11px;background:#11141d;border-radius:8px;overflow:hidden;margin:12px 0 16px;box-shadow:inset 0 0 0 1px #ffffff08}.meter-fill{height:100%;background:linear-gradient(90deg,#7bce54,var(--accent));border-radius:8px;min-width:0;transition:width .35s ease}.meter-details{font-size:13px;color:var(--muted)}.copy{margin-top:22px;width:100%;background:#ffffff08;display:flex;justify-content:center;align-items:center;gap:8px}.copy:disabled{opacity:.5;cursor:not-allowed}.formula-card{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.formula-card h2{margin-bottom:8px}.formula-card p{color:var(--muted);margin:0;font-size:15px}.math{display:flex;justify-content:center;align-items:center;gap:13px;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap;min-width:0}.fraction{display:inline-flex;flex-direction:column;text-align:center;min-width:90px;max-width:100%;overflow-wrap:anywhere}.numerator{padding:3px 12px 6px;border-bottom:1px solid var(--muted)}.denominator{padding:6px 12px 3px}.math-answer{color:var(--accent);max-width:100%;overflow-wrap:anywhere}.examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 35px}.examples>span{font-size:14px;color:var(--muted);margin-right:5px}.examples button{font-size:13px;padding:8px 13px;background:transparent;border-radius:100px}.examples button:hover{background:#292c38}.examples button[aria-pressed=true]{color:var(--accent);border-color:#617b48;background:#c5ff760b}footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #ffffff13;padding:23px 0;color:#8e95a8;font-size:13px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(max-width:750px){.shell{padding:0 20px}.nav{height:68px}header{padding:40px 0 26px}.workspace,.formula-card{grid-template-columns:1fr}.card{padding:20px}.result-card{min-height:310px}.formula-card{gap:20px}.math{font-size:22px;justify-content:flex-start}.card-head{margin-bottom:20px}.result-number{font-size:62px}footer{flex-direction:column}}@media(max-width:380px){.shell{padding:0 12px}.card{padding:15px}input{padding-left:12px;font-size:23px}.input-grid{gap:8px;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}.nav-label{font-size:12px}.result-number{font-size:50px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="nav" aria-label="En-tête"><div class="brand"><div class="brandmark" aria-hidden="true">∝</div>ratio.</div><span class="nav-label">Calculateur de proportionnalité</span></nav>
+<header><div class="eyebrow">Un calcul en temps réel</div><h1>La règle de trois.<br><span>Sans prise de tête.</span></h1><p>Entrez trois valeurs, découvrez la quatrième et comprenez le calcul derrière le résultat.</p></header>
+<main>
+<div class="workspace">
+<section class="card" aria-labelledby="calc-title"><div class="card-head"><h2 id="calc-title">Vos valeurs</h2><span class="tag">a / b</span></div>
+<form id="ratio-form" novalidate>
+<div class="input-grid">
+<div class="field"><label for="a">Valeur de référence A</label><div class="input-wrap"><input id="a" inputmode="decimal" value="1000" autocomplete="off" spellcheck="false"><span class="unit">a</span></div></div><div class="equals" aria-hidden="true">=</div>
+<div class="field"><label for="b">Valeur correspondante B</label><div class="input-wrap"><input id="b" inputmode="decimal" value="20" autocomplete="off" spellcheck="false"><span class="unit">b</span></div></div>
+</div>
+<div class="row-title">Nouvelle proportion</div>
+<div class="input-grid">
+<div class="field"><label for="c">Nouvelle valeur C</label><div class="input-wrap"><input id="c" inputmode="decimal" value="2" autocomplete="off" spellcheck="false"><span class="unit">a</span></div></div><div class="equals" aria-hidden="true">=</div>
+<div class="field"><label for="unknown">Valeur recherchée X</label><div id="unknown" class="unknown"><span id="unknown-value">?</span><span class="unit-inline">b</span></div></div>
+</div><p class="wheel-hint">Molette : ±1 · Maj : ±10 · Alt : ±0,1</p><p class="error" id="error" role="status"></p><div class="actions"><button type="button" id="reset">Réinitialiser</button></div>
+</form>
+</section>
+<section class="card result-card" aria-labelledby="result-title"><div><div id="result-title" class="result-label">Votre résultat</div><div class="result-number"><span id="result" aria-live="polite">0,04</span><small>b</small></div><p class="ratio-text" id="ratio-description">2 a correspondent à 0,04 b.</p></div>
+<div><div class="meter-label"><span>Proportion C / A</span><strong id="percent">0,2 %</strong></div><div class="meter" role="progressbar" aria-label="Proportion C sur A, représentation jusqu'à 100 %" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0.2"><div class="meter-fill" id="meter-fill" style="width:0.2%"></div></div><div class="meter-details" id="meter-detail">2 représente 0,2 % de 1 000.</div><button id="copy" class="copy" type="button"><span aria-hidden="true">▢</span><span id="copy-label">Copier le résultat</span></button></div></section>
+</div>
+<section class="card formula-card" aria-labelledby="formula-title"><div><h2 id="formula-title">Le produit en croix</h2><p>Multipliez la nouvelle valeur C par B, puis divisez par A. Cette formule suppose une proportionnalité directe.</p></div><div class="math" id="formula" aria-live="polite" aria-label="X égale C fois B divisé par A"><span>X =</span><span class="fraction"><span class="numerator" id="numerator">2 × 20</span><span class="denominator" id="denominator">1000</span></span><span>=</span><strong class="math-answer" id="math-answer">0,04</strong></div></section>
+<div class="examples"><span>Exemples :</span><button type="button" data-values="1000,20,2" aria-pressed="true">1000 → 2</button><button type="button" data-values="100,25,60" aria-pressed="false">Pourcentage</button><button type="button" data-values="4,300,6" aria-pressed="false">Recette × 1,5</button><button type="button" data-values="5,12.5,8" aria-pressed="false">Prix unitaire</button></div>
+</main><footer><span>ratio. — Les maths deviennent simples.</span><span>Calcul local · Fonctionne hors ligne</span></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=['a','b','c'].map($);
+const examples=[...document.querySelectorAll('[data-values]')];
+const format=n=>new Intl.NumberFormat('fr-FR',{maximumSignificantDigits:12}).format(n);
+function parse(value){const s=value.trim().replace(/\s/g,'').replace(',','.');return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN}
+function solve(a,b,c){if(![a,b,c].every(Number.isFinite)||a===0)return null;const x=c*(b/a);const p=c/a*100;return Number.isFinite(x)&&Number.isFinite(p)?{x,p}:null}
+let last=null;let copyTimer;
+function update(){
+ const [a,b,c]=fields.map(e=>parse(e.value));const solution=solve(a,b,c);
+ let error='';fields.forEach((f,i)=>f.setAttribute('aria-invalid',String(!Number.isFinite([a,b,c][i])||(i===0&&a===0))));
+ if(![a,b,c].every(Number.isFinite))error='Saisissez trois nombres valides.';else if(a===0)error='La valeur A ne peut pas être égale à zéro.';else if(!solution)error='Ces valeurs dépassent la plage de calcul.';
+ $('error').textContent=error;last=solution;
+ $('copy').disabled=!solution;
+ examples.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.values.split(',').map(Number).every((n,i)=>n===[a,b,c][i]))));
+ if(!solution){['result','math-answer','percent'].forEach(id=>$(id).textContent='—');$('numerator').textContent='C × B';$('denominator').textContent='A';$('ratio-description').textContent='Complétez les valeurs pour calculer X.';$('meter-detail').textContent='Proportion indisponible.';$('meter-fill').style.width='0%';document.querySelector('.meter').setAttribute('aria-valuenow','0');return}
+ const {x,p}=solution;const t=format(x),pct=format(p)+' %';
+ $('result').textContent=t;$('ratio-description').textContent=format(c)+' a correspondent à '+t+' b.';$('percent').textContent=pct;
+ const meter=Math.max(0,Math.min(100,p));$('meter-fill').style.width=meter+'%';document.querySelector('.meter').setAttribute('aria-valuenow',String(meter));
+ $('meter-detail').textContent=format(c)+' représente '+pct+' de '+format(a)+(p>100?' (barre plafonnée à 100 %).':p<0?' (proportion négative).':'.');
+ $('numerator').textContent=format(c)+' × '+format(b);$('denominator').textContent=format(a);$('math-answer').textContent=t;
+}
+function setValues(values){fields.forEach((f,i)=>f.value=String(values[i]).replace('.',','));update()}
+fields.forEach(f=>{
+ f.addEventListener('input',update);
+ f.addEventListener('wheel',event=>{
+  if(event.ctrlKey||!event.deltaY)return;
+  event.preventDefault();
+  const current=parse(f.value);
+  const step=event.shiftKey?10:event.altKey?0.1:1;
+  const next=Number(((Number.isFinite(current)?current:0)+(event.deltaY<0?step:-step)).toPrecision(15));
+  if(!Number.isFinite(next))return;
+  f.value=String(next).replace('.',',');
+  update();
+ },{passive:false});
+});
+$('ratio-form').addEventListener('submit',e=>{e.preventDefault();update()});
+$('reset').addEventListener('click',()=>setValues([1000,20,2]));
+examples.forEach(btn=>btn.addEventListener('click',()=>setValues(btn.dataset.values.split(','))));
+$('copy').addEventListener('click',async()=>{if(!last)return;const value=format(last.x)+' b';let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const temp=document.createElement('textarea');temp.value=value;document.body.appendChild(temp);temp.select();try{ok=document.execCommand('copy')}catch{}temp.remove()}$('copy-label').textContent=ok?'Résultat copié !':'Copie indisponible';clearTimeout(copyTimer);copyTimer=setTimeout(()=>$('copy-label').textContent='Copier le résultat',1800)});
+update();
+</script>
+</body>
+</html>
